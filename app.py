@@ -15,10 +15,10 @@ st.set_page_config(
 
 model = joblib.load("divorce_prediction_model.pkl")
 
-ref = pd.read_csv("/content/reference.tsv", sep="|")
+ref = pd.read_csv("reference.tsv", sep="|")
 questions = ref.sort_values("atribute_id")["description"].tolist()
 
-df = pd.read_csv("/content/divorce_data.csv", sep=";")
+df = pd.read_csv("divorce_data.csv", sep=";")
 X = df.drop("Divorce", axis=1)
 y = df["Divorce"]
 
